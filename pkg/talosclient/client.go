@@ -65,7 +65,7 @@ func New(ctx context.Context) (*Client, error) {
 
 // GetPodCIDRs returns the pod CIDRs of the cluster.
 func (c *Client) GetPodCIDRs(ctx context.Context) ([]string, error) {
-	res, err := c.talos.COSI.Get(ctx, resource.NewMetadata(k8s.ControlPlaneNamespaceName, k8s.ControllerManagerConfigType, k8s.ControllerManagerID, resource.VersionUndefined))
+	res, err := c.talos.State().Get(ctx, resource.NewMetadata(k8s.ControlPlaneNamespaceName, k8s.ControllerManagerConfigType, k8s.ControllerManagerID, resource.VersionUndefined))
 	if err != nil {
 		return nil, err
 	}
@@ -75,7 +75,7 @@ func (c *Client) GetPodCIDRs(ctx context.Context) ([]string, error) {
 
 // GetServiceCIDRs returns the service CIDRs of the cluster.
 func (c *Client) GetServiceCIDRs(ctx context.Context) ([]string, error) {
-	res, err := c.talos.COSI.Get(ctx, resource.NewMetadata(k8s.ControlPlaneNamespaceName, k8s.ControllerManagerConfigType, k8s.ControllerManagerID, resource.VersionUndefined))
+	res, err := c.talos.State().Get(ctx, resource.NewMetadata(k8s.ControlPlaneNamespaceName, k8s.ControllerManagerConfigType, k8s.ControllerManagerID, resource.VersionUndefined))
 	if err != nil {
 		return nil, err
 	}
@@ -92,7 +92,7 @@ func (c *Client) GetNodeIfaces(ctx context.Context, nodeIP string) ([]network.Ad
 	err := retry.Constant(10*time.Second, retry.WithUnits(100*time.Millisecond)).Retry(func() error {
 		var listErr error
 
-		resources, listErr = c.talos.COSI.List(nodeCtx, resource.NewMetadata(network.NamespaceName, network.AddressStatusType, "", resource.VersionUndefined))
+		resources, listErr = c.talos.State().List(nodeCtx, resource.NewMetadata(network.NamespaceName, network.AddressStatusType, "", resource.VersionUndefined))
 		if listErr != nil {
 			err := c.refreshTalosClient(ctx) //nolint:errcheck
 			if err != nil {
@@ -130,7 +130,7 @@ func (c *Client) GetNodeMetadata(ctx context.Context, nodeIP string) (*runtime.P
 	err := retry.Constant(10*time.Second, retry.WithUnits(100*time.Millisecond)).Retry(func() error {
 		var getErr error
 
-		resources, getErr = c.talos.COSI.Get(nodeCtx, resource.NewMetadata(runtime.NamespaceName, runtime.PlatformMetadataType, runtime.PlatformMetadataID, resource.VersionUndefined))
+		resources, getErr = c.talos.State().Get(nodeCtx, resource.NewMetadata(runtime.NamespaceName, runtime.PlatformMetadataType, runtime.PlatformMetadataID, resource.VersionUndefined))
 		if getErr != nil {
 			err := c.refreshTalosClient(ctx) //nolint:errcheck
 			if err != nil {
@@ -162,7 +162,7 @@ func (c *Client) GetNodeSystemInfo(ctx context.Context, nodeIP string) (*hardwar
 	err := retry.Constant(10*time.Second, retry.WithUnits(100*time.Millisecond)).Retry(func() error {
 		var getErr error
 
-		resources, getErr = c.talos.COSI.Get(nodeCtx, resource.NewMetadata(hardware.NamespaceName, hardware.SystemInformationType, hardware.SystemInformationID, resource.VersionUndefined))
+		resources, getErr = c.talos.State().Get(nodeCtx, resource.NewMetadata(hardware.NamespaceName, hardware.SystemInformationType, hardware.SystemInformationID, resource.VersionUndefined))
 		if getErr != nil {
 			err := c.refreshTalosClient(ctx) //nolint:errcheck
 			if err != nil {
