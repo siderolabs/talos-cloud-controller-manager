@@ -29,6 +29,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/wait"
 	informers "k8s.io/client-go/informers/core/v1"
 	clientset "k8s.io/client-go/kubernetes"
+	"k8s.io/client-go/tools/cache"
 	cloudprovider "k8s.io/cloud-provider"
 	"k8s.io/klog/v2"
 )
@@ -147,4 +148,19 @@ func ipnetToStringList(inCIDRs []*net.IPNet) []string {
 	}
 
 	return outCIDRs
+}
+
+// nodeFromDeleteEvent also accepts a cache.DeletedFinalStateUnknown, which the
+// informer passes when it learns about the delete from a relist.
+func nodeFromDeleteEvent(obj any) (*v1.Node, error) {
+	if tombstone, ok := obj.(cache.DeletedFinalStateUnknown); ok {
+		obj = tombstone.Obj
+	}
+
+	node, ok := obj.(*v1.Node)
+	if !ok {
+		return nil, fmt.Errorf("unexpected object in node delete event: %T", obj)
+	}
+
+	return node, nil
 }

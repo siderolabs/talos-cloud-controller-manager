@@ -148,7 +148,14 @@ func NewCIDRRangeAllocator(ctx context.Context, client clientset.Interface, node
 			// we don't see the Update with DeletionTimestamp != 0.
 			// TODO: instead of executing the operation directly in the handler, build a small cache with key node.Name
 			// and value PodCIDRs use ReleaseCIDR on the reconcile loop so we can retry on `ReleaseCIDR` failures.
-			if err := ra.ReleaseCIDR(logger, obj.(*v1.Node)); err != nil {
+			node, err := nodeFromDeleteEvent(obj)
+			if err != nil {
+				utilruntime.HandleError(err)
+
+				return
+			}
+
+			if err = ra.ReleaseCIDR(logger, node); err != nil {
 				utilruntime.HandleError(fmt.Errorf("error while processing CIDR Release: %w", err))
 			}
 			// IndexerInformer uses a delta nodeQueue, therefore for deletes we have to use this
