@@ -1,5 +1,6 @@
 /dist/
 /bin/
+.devcontainer/
 #
 /talos-cloud-controller-manager*
 /kubeconfig

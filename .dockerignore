@@ -1,6 +1,7 @@
 .github/
 .git/
 **/.gitignore
+.devcontainer/
 charts/
 Dockerfile
 /talos-cloud-controller-manager*
