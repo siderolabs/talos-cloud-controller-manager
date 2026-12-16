@@ -1,4 +1,15 @@
 
+<a name="v1.14.1"></a>
+## [v1.14.1](https://github.com/siderolabs/talos-cloud-controller-manager/compare/v1.14.0...v1.14.1) (2026-12-16)
+
+Welcome to the v1.14.1 release of Talos CCM!
+
+### Changelog
+
+* d70b827 chore: bump deps
+* 63089e7 fix: handle node delete tombstones in node ipam
+* 4da65d2 docs: add kubelet patch for talos v1.14
+
 <a name="v1.14.0"></a>
 ## [v1.14.0](https://github.com/siderolabs/talos-cloud-controller-manager/compare/v1.13.0...v1.14.0) (2026-09-16)
 

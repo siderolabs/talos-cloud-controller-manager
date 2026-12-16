@@ -5,10 +5,10 @@ kind: ServiceAccount
 metadata:
   name: talos-cloud-controller-manager
   labels:
-    helm.sh/chart: talos-cloud-controller-manager-0.5.8
+    helm.sh/chart: talos-cloud-controller-manager-0.5.9
     app.kubernetes.io/name: talos-cloud-controller-manager
     app.kubernetes.io/instance: talos-cloud-controller-manager
-    app.kubernetes.io/version: "v1.14.0"
+    app.kubernetes.io/version: "v1.14.1"
     app.kubernetes.io/managed-by: Helm
   namespace: kube-system
 
@@ -19,10 +19,10 @@ kind: ServiceAccount
 metadata:
   name: talos-cloud-controller-manager-talos-secrets
   labels:
-    helm.sh/chart: talos-cloud-controller-manager-0.5.8
+    helm.sh/chart: talos-cloud-controller-manager-0.5.9
     app.kubernetes.io/name: talos-cloud-controller-manager
     app.kubernetes.io/instance: talos-cloud-controller-manager
-    app.kubernetes.io/version: "v1.14.0"
+    app.kubernetes.io/version: "v1.14.1"
     app.kubernetes.io/managed-by: Helm
   namespace: kube-system
 spec:
@@ -36,10 +36,10 @@ kind: ConfigMap
 metadata:
   name: talos-cloud-controller-manager
   labels:
-    helm.sh/chart: talos-cloud-controller-manager-0.5.8
+    helm.sh/chart: talos-cloud-controller-manager-0.5.9
     app.kubernetes.io/name: talos-cloud-controller-manager
     app.kubernetes.io/instance: talos-cloud-controller-manager
-    app.kubernetes.io/version: "v1.14.0"
+    app.kubernetes.io/version: "v1.14.1"
     app.kubernetes.io/managed-by: Helm
   namespace: kube-system
 data:
@@ -53,10 +53,10 @@ kind: ClusterRole
 metadata:
   name: system:talos-cloud-controller-manager
   labels:
-    helm.sh/chart: talos-cloud-controller-manager-0.5.8
+    helm.sh/chart: talos-cloud-controller-manager-0.5.9
     app.kubernetes.io/name: talos-cloud-controller-manager
     app.kubernetes.io/instance: talos-cloud-controller-manager
-    app.kubernetes.io/version: "v1.14.0"
+    app.kubernetes.io/version: "v1.14.1"
     app.kubernetes.io/managed-by: Helm
 rules:
 - apiGroups:
@@ -164,10 +164,10 @@ kind: Service
 metadata:
   name: talos-cloud-controller-manager
   labels:
-    helm.sh/chart: talos-cloud-controller-manager-0.5.8
+    helm.sh/chart: talos-cloud-controller-manager-0.5.9
     app.kubernetes.io/name: talos-cloud-controller-manager
     app.kubernetes.io/instance: talos-cloud-controller-manager
-    app.kubernetes.io/version: "v1.14.0"
+    app.kubernetes.io/version: "v1.14.1"
     app.kubernetes.io/managed-by: Helm
   namespace: kube-system
 spec:
@@ -189,10 +189,10 @@ kind: DaemonSet
 metadata:
   name: talos-cloud-controller-manager
   labels:
-    helm.sh/chart: talos-cloud-controller-manager-0.5.8
+    helm.sh/chart: talos-cloud-controller-manager-0.5.9
     app.kubernetes.io/name: talos-cloud-controller-manager
     app.kubernetes.io/instance: talos-cloud-controller-manager
-    app.kubernetes.io/version: "v1.14.0"
+    app.kubernetes.io/version: "v1.14.1"
     app.kubernetes.io/managed-by: Helm
   namespace: kube-system
 spec:
@@ -205,7 +205,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: e8d03834115fe3478ad51b1d5cfe07e793431865fc31884f1a3d54113d7456dd
+        checksum/config: a58387cf37a121fcd135e905bdc92ac01e9ca712200b445d6bf592b745ddf164
       labels:
         app.kubernetes.io/name: talos-cloud-controller-manager
         app.kubernetes.io/instance: talos-cloud-controller-manager
@@ -229,7 +229,7 @@ spec:
               - ALL
             seccompProfile:
               type: RuntimeDefault
-          image: "ghcr.io/siderolabs/talos-cloud-controller-manager:v1.14.0"
+          image: "ghcr.io/siderolabs/talos-cloud-controller-manager:v1.14.1"
           imagePullPolicy: IfNotPresent
           command: ["/talos-cloud-controller-manager"]
           args:
