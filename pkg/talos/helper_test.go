@@ -220,22 +220,14 @@ func TestSyncNodeLabels(t *testing.T) {
 	nodes := &v1.NodeList{
 		Items: []v1.Node{
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node1",
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "web-1",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "web-1",
 			},
 		},
 	}
@@ -255,31 +247,23 @@ func TestSyncNodeLabels(t *testing.T) {
 		{
 			name: "node has no metadata",
 			node: &v1.Node{
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-				},
+				Name: "node1",
 			},
 			meta:          &runtime.PlatformMetadataSpec{},
 			expectedError: nil,
 			expectedNode: &v1.Node{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-					Labels: map[string]string{
-						ClusterNameNodeLabel: "test-cluster",
-					},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node1",
+				Labels: map[string]string{
+					ClusterNameNodeLabel: "test-cluster",
 				},
 			},
 		},
 		{
 			name: "node with platform name",
 			node: &v1.Node{
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-				},
+				Name: "node1",
 			},
 			meta: &runtime.PlatformMetadataSpec{
 				Platform: "metal",
@@ -287,25 +271,19 @@ func TestSyncNodeLabels(t *testing.T) {
 			},
 			expectedError: nil,
 			expectedNode: &v1.Node{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-					Labels: map[string]string{
-						ClusterNameNodeLabel:     "test-cluster",
-						ClusterNodePlatformLabel: "metal",
-					},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node1",
+				Labels: map[string]string{
+					ClusterNameNodeLabel:     "test-cluster",
+					ClusterNodePlatformLabel: "metal",
 				},
 			},
 		},
 		{
 			name: "spot node",
 			node: &v1.Node{
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-				},
+				Name: "node1",
 			},
 			meta: &runtime.PlatformMetadataSpec{
 				Platform: "metal",
@@ -314,26 +292,20 @@ func TestSyncNodeLabels(t *testing.T) {
 			},
 			expectedError: nil,
 			expectedNode: &v1.Node{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-					Labels: map[string]string{
-						ClusterNameNodeLabel:      "test-cluster",
-						ClusterNodePlatformLabel:  "metal",
-						ClusterNodeLifeCycleLabel: ClusterNodeLifeCycleLabelSpot,
-					},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node1",
+				Labels: map[string]string{
+					ClusterNameNodeLabel:      "test-cluster",
+					ClusterNodePlatformLabel:  "metal",
+					ClusterNodeLifeCycleLabel: ClusterNodeLifeCycleLabelSpot,
 				},
 			},
 		},
 		{
 			name: "node with custom labels",
 			node: &v1.Node{
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "web-1",
-				},
+				Name: "web-1",
 			},
 			meta: &runtime.PlatformMetadataSpec{
 				Platform: "nocloud",
@@ -341,17 +313,13 @@ func TestSyncNodeLabels(t *testing.T) {
 			},
 			expectedError: nil,
 			expectedNode: &v1.Node{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "web-1",
-					Labels: map[string]string{
-						ClusterNameNodeLabel:          "test-cluster",
-						ClusterNodePlatformLabel:      "nocloud",
-						"node-role.kubernetes.io/web": "",
-					},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "web-1",
+				Labels: map[string]string{
+					ClusterNameNodeLabel:          "test-cluster",
+					ClusterNodePlatformLabel:      "nocloud",
+					"node-role.kubernetes.io/web": "",
 				},
 			},
 		},
@@ -384,31 +352,19 @@ func TestCSRNodeChecks(t *testing.T) {
 	nodes := &v1.NodeList{
 		Items: []v1.Node{
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node1",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node1",
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node2",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node2",
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node-int",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node-int",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{
@@ -419,13 +375,9 @@ func TestCSRNodeChecks(t *testing.T) {
 				},
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node-int-ext",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node-int-ext",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{
@@ -440,13 +392,9 @@ func TestCSRNodeChecks(t *testing.T) {
 				},
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node-hostname",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node-hostname",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{
@@ -465,13 +413,9 @@ func TestCSRNodeChecks(t *testing.T) {
 				},
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "ip-192-168-135-66",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "ip-192-168-135-66",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{
@@ -490,13 +434,9 @@ func TestCSRNodeChecks(t *testing.T) {
 				},
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node-dns",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node-dns",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{
@@ -519,13 +459,9 @@ func TestCSRNodeChecks(t *testing.T) {
 				},
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "192.168.113.10",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "192.168.113.10",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{
@@ -536,13 +472,9 @@ func TestCSRNodeChecks(t *testing.T) {
 				},
 			},
 			{
-				TypeMeta: metav1.TypeMeta{
-					Kind:       "Node",
-					APIVersion: "v1",
-				},
-				ObjectMeta: metav1.ObjectMeta{
-					Name: "node-ipv6-noncanonical",
-				},
+				Kind:       "Node",
+				APIVersion: "v1",
+				Name:       "node-ipv6-noncanonical",
 				Status: v1.NodeStatus{
 					Addresses: []v1.NodeAddress{
 						{

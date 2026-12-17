@@ -14,7 +14,7 @@ import (
 	"github.com/siderolabs/talos/pkg/machinery/resources/runtime"
 
 	v1 "k8s.io/api/core/v1"
-	"k8s.io/apimachinery/pkg/util/validation"
+	"k8s.io/apimachinery/pkg/api/validate/content"
 	cloudproviderapi "k8s.io/cloud-provider/api"
 )
 
@@ -85,7 +85,7 @@ func TransformNode(terms []NodeTerm, platformMetadata *runtime.PlatformMetadataS
 						return nil, fmt.Errorf("failed to transformer annotation %q: %w", k, err)
 					}
 
-					if errs := validation.IsQualifiedName(k); len(errs) != 0 {
+					if errs := content.IsLabelKey(k); len(errs) != 0 {
 						return nil, fmt.Errorf("invalid annotation name %q: %v", k, errs)
 					}
 
@@ -100,11 +100,11 @@ func TransformNode(terms []NodeTerm, platformMetadata *runtime.PlatformMetadataS
 						return nil, fmt.Errorf("failed to transformer label %q: %w", k, err)
 					}
 
-					if errs := validation.IsQualifiedName(k); len(errs) != 0 {
+					if errs := content.IsLabelKey(k); len(errs) != 0 {
 						return nil, fmt.Errorf("invalid label name %q: %v", k, errs)
 					}
 
-					if errs := validation.IsValidLabelValue(t); len(errs) != 0 {
+					if errs := content.IsLabelValue(t); len(errs) != 0 {
 						return nil, fmt.Errorf("invalid label value %q: %v", t, errs)
 					}
 

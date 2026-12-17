@@ -12,7 +12,6 @@ import (
 	"github.com/siderolabs/talos-cloud-controller-manager/pkg/nodeipam/ipam/cidrset"
 
 	v1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/client-go/kubernetes/fake"
 	corelisters "k8s.io/client-go/listers/core/v1"
 	"k8s.io/client-go/tools/cache"
@@ -103,7 +102,7 @@ func TestNodeDeleteFromRelist(t *testing.T) {
 			ctx := t.Context()
 
 			node := &v1.Node{
-				ObjectMeta: metav1.ObjectMeta{Name: "node0"},
+				Name: "node0",
 				Spec: v1.NodeSpec{
 					PodCIDR:  "10.244.1.0/24",
 					PodCIDRs: []string{"10.244.1.0/24"},

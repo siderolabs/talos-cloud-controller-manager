@@ -44,7 +44,7 @@ func TestNewCloud(t *testing.T) {
 	assert.NotNil(t, ins2)
 	assert.Equal(t, res, true)
 
-	zone, res := ccm.Zones()
+	zone, res := ccm.Zones() //nolint:staticcheck
 	assert.Nil(t, zone)
 	assert.Equal(t, res, false)
 

@@ -23,6 +23,7 @@ linters:
     # - dupword
     - errorlint
     - exhaustruct
+    - exhaustruct_v5
     - err113
     - forbidigo
     - forcetypeassert
@@ -62,6 +63,7 @@ linters:
     - copyloopvar
     - intrange
     - noinlineerr
+    - staticcheck
   settings:
     wsl_v5:
       allow-first-in-block: true

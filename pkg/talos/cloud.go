@@ -142,7 +142,7 @@ func (c *Cloud) InstancesV2() (cloudprovider.InstancesV2, bool) {
 
 // Zones returns a zones interface.
 // Also returns true if the interface is supported, false otherwise.
-func (c *Cloud) Zones() (cloudprovider.Zones, bool) {
+func (c *Cloud) Zones() (cloudprovider.Zones, bool) { //nolint:staticcheck // required by cloudprovider.Interface
 	return nil, false
 }
 
