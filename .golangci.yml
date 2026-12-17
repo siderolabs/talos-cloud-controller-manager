@@ -23,6 +23,7 @@ linters:
     # - dupword
     - errorlint
     - exhaustruct
+    - exhaustruct_v5
     - err113
     - forbidigo
     - forcetypeassert

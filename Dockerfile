@@ -1,7 +1,7 @@
 # syntax = docker/dockerfile:1.22
 ########################################
 
-FROM --platform=${BUILDPLATFORM} golang:1.26.8-alpine3.24 AS builder
+FROM --platform=${BUILDPLATFORM} golang:1.27.5-alpine3.25 AS builder
 RUN apk update && apk add --no-cache make
 WORKDIR /src
 
