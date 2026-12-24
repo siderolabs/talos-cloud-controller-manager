@@ -91,12 +91,18 @@ func getNodeAddresses(config *cloudConfig, platform string, features *transforme
 		publicIPv6s = append(publicIPv6s, ipv6...)
 	}
 
+	internalIPs := utilsnet.PreferredDualStackNodeIPs(config.Global.PreferIPv6, nodeIPs)
+
 	addresses := make([]v1.NodeAddress, 0, len(nodeIPs))
-	for _, ip := range utilsnet.PreferredDualStackNodeIPs(config.Global.PreferIPv6, nodeIPs) {
+	for _, ip := range internalIPs {
 		addresses = append(addresses, v1.NodeAddress{Type: v1.NodeInternalIP, Address: ip})
 	}
 
 	publicIPs = utilsnet.PreferredDualStackNodeIPs(config.Global.PreferIPv6, append(publicIPv4s, publicIPv6s...))
+	if features != nil && features.ExternalIPFromInternalIP {
+		publicIPs = append(internalIPs, publicIPs...)
+	}
+
 	for _, ip := range publicIPs {
 		addresses = append(addresses, v1.NodeAddress{Type: v1.NodeExternalIP, Address: ip})
 	}

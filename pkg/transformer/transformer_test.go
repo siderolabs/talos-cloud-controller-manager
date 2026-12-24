@@ -315,6 +315,36 @@ func TestMatch(t *testing.T) {
 			},
 			expectedError: fmt.Errorf("invalid taint value \"my-value:PleaseSchedule\": [taint effect \"PleaseSchedule\" is not valid]"), //nolint:lll
 		},
+		{
+			name: "Transform features",
+			terms: []transformer.NodeTerm{
+				{
+					Name: "enable-public-ip-discovery",
+					Features: transformer.NodeFeaturesFlagSpec{
+						PublicIPDiscovery: true,
+					},
+				},
+				{
+					Name: "enable-external-ip-from-internal-ip",
+					Features: transformer.NodeFeaturesFlagSpec{
+						ExternalIPFromInternalIP: true,
+					},
+				},
+			},
+			metadata: runtime.PlatformMetadataSpec{
+				Platform: "test-platform",
+				Hostname: "test-hostname",
+			},
+			expected: &transformer.NodeSpec{
+				Annotations: map[string]string{},
+				Labels:      map[string]string{},
+				Taints:      map[string]string{},
+				Features: transformer.NodeFeaturesFlagSpec{
+					PublicIPDiscovery:        true,
+					ExternalIPFromInternalIP: true,
+				},
+			},
+		},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			node, err := transformer.TransformNode(tt.terms, &tt.metadata, nil)
