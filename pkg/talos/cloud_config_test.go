@@ -31,10 +31,13 @@ transformations:
       operator: In
       values:
       - cluter
-    annotations:
-      cluster-platform: "{{ .Platform }}"
-    labels:
-      node-role.kubernetes.io/web: ""
+  annotations:
+    cluster-platform: "{{ .Platform }}"
+  labels:
+    node-role.kubernetes.io/web: ""
+  features:
+    publicIPDiscovery: true
+    externalIPFromInternalIP: true
 `))
 	if err != nil {
 		t.Fatalf("Should succeed when a valid config is provided: %s", err)

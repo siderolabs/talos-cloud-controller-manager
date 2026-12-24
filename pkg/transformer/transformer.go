@@ -46,6 +46,8 @@ type nodeTransformationValues struct {
 type NodeFeaturesFlagSpec struct {
 	// PublicIPDiscovery try to find public IP on the node
 	PublicIPDiscovery bool `yaml:"publicIPDiscovery,omitempty"`
+	// ExternalIPFromInternalIP set ExternalIP to the same value as InternalIP
+	ExternalIPFromInternalIP bool `yaml:"externalIPFromInternalIP,omitempty"`
 }
 
 var prohibitedPlatformMetadataKeys = []string{"hostname", "platform"}
@@ -161,6 +163,9 @@ func TransformNode(terms []NodeTerm, platformMetadata *runtime.PlatformMetadataS
 					}
 				}
 			}
+
+			node.Features.PublicIPDiscovery = node.Features.PublicIPDiscovery || term.Features.PublicIPDiscovery
+			node.Features.ExternalIPFromInternalIP = node.Features.ExternalIPFromInternalIP || term.Features.ExternalIPFromInternalIP
 		}
 	}
 

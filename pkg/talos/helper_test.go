@@ -52,6 +52,23 @@ func TestGetNodeAddresses(t *testing.T) {
 			},
 		},
 		{
+			name:       "nocloud has no PublicIPs and enables ExternalIPFromInternalIP",
+			cfg:        cfg,
+			platform:   "nocloud",
+			providedIP: "192.168.0.1",
+			features:   &transformer.NodeFeaturesFlagSpec{ExternalIPFromInternalIP: true},
+			ifaces: []network.AddressStatusSpec{
+				{Address: netip.MustParsePrefix("192.168.0.1/24")},
+				{Address: netip.MustParsePrefix("fe80::e0b5:71ff:fe24:7e60/64")},
+				{Address: netip.MustParsePrefix("fd15:1:2::192:168:0:1/64")},
+				{Address: netip.MustParsePrefix("fd43:fe8a:be2:ab02:dc3c:38ff:fe51:5022/64"), LinkName: "kubespan"},
+			},
+			expected: []v1.NodeAddress{
+				{Type: v1.NodeInternalIP, Address: "192.168.0.1"},
+				{Type: v1.NodeExternalIP, Address: "192.168.0.1"},
+			},
+		},
+		{
 			name:       "nocloud has dualstack",
 			cfg:        cfg,
 			platform:   "nocloud",

@@ -123,6 +123,8 @@ transformations:
     features:
       # Try to discover the public IP address of the node
       publicIPDiscovery: true
+      # Set ExternalIP to the same value as InternalIP
+      externalIPFromInternalIP: true
 ```
 
 ### Transformations parameters
@@ -150,7 +152,8 @@ transformations:
   * `value` - the value of the platform metadata variable. You can use the [Go template](https://golang.org/pkg/text/template/) to get the value of the platform metadata variable. Variables are case `sensitive`.
 
 * `features` - enable or disable features for each node that matches the transformation.
-  * `publicIPDiscovery` - try to discover the public IP address of the node. The feature is `disable` by default.
+  * `publicIPDiscovery` - try to discover the public IP address of the node. The feature is `disabled` by default.
+  * `externalIPFromInternalIP` - set ExternalIP addresses to the same value as InternalIP addresses. The feature is `disabled` by default.
 
 ### Platform metadata variables
 
